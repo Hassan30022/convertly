@@ -1,0 +1,59 @@
+<mat-card class="rates-card">
+  <mat-card-header>
+    <mat-card-title>
+      Exchange Rates
+      <span class="base-currency" *ngIf="baseCurrency">(Base: {{ baseCurrency }})</span>
+    </mat-card-title>
+    <mat-card-subtitle>
+      All available exchange rates • Updated daily
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="table-controls">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Currency</mat-label>
+        <input
+          matInput
+          (keyup)="applyFilter($event)"
+          placeholder="Type to filter..."
+        />
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" matSort class="rates-table">
+        <ng-container matColumnDef="code">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Currency Code</th>
+          <td mat-cell *matCellDef="let rate">
+            <div class="currency-cell">
+              <span class="currency-code">{{ rate.code }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="rate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Exchange Rate</th>
+          <td mat-cell *matCellDef="let rate">
+            <span class="rate-value">{{ rate.rate | number: '1.6-6' }}</span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="rate-row"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data" colspan="2">
+            No currencies match the filter "{{ dataSource.filter }}"
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="table-info">
+      <mat-icon>info</mat-icon>
+      <span>Showing {{ dataSource.filteredData.length }} of {{ rates.length }} currencies</span>
+    </div>
+  </mat-card-content>
+</mat-card>

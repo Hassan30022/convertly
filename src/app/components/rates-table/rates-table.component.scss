@@ -1,0 +1,225 @@
+.rates-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+  ::ng-deep .mat-mdc-card-header {
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  ::ng-deep .mat-mdc-card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  ::ng-deep .mat-mdc-card-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  ::ng-deep .mat-mdc-card-content {
+    padding: 1.5rem;
+  }
+}
+
+.base-currency {
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(102, 126, 234, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+
+.table-controls {
+  margin-bottom: 1.5rem;
+}
+
+.search-field {
+  width: 100%;
+  max-width: 400px;
+
+  ::ng-deep .mat-mdc-text-field-wrapper {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  ::ng-deep .mdc-text-field--outlined {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  ::ng-deep input {
+    color: #ffffff;
+  }
+
+  ::ng-deep label {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  ::ng-deep .mat-mdc-form-field-icon-prefix {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+  max-height: 500px;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.5);
+    border-radius: 4px;
+
+    &:hover {
+      background: rgba(102, 126, 234, 0.7);
+    }
+  }
+}
+
+.rates-table {
+  width: 100%;
+  background: transparent;
+
+  ::ng-deep .mat-mdc-table {
+    background: transparent;
+  }
+
+  th {
+    background: rgba(102, 126, 234, 0.2);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+  }
+
+  td {
+    color: rgba(255, 255, 255, 0.9);
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .rate-row {
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: rgba(102, 126, 234, 0.1);
+    }
+  }
+}
+
+.currency-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.currency-code {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ffffff;
+  font-family: 'Courier New', monospace;
+  background: rgba(102, 126, 234, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+}
+
+.rate-value {
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.no-data {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 2rem;
+  font-style: italic;
+}
+
+.table-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+
+  mat-icon {
+    font-size: 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: rgba(102, 126, 234, 0.8);
+  }
+}
+
+::ng-deep .mat-sort-header-arrow {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .rates-card {
+    ::ng-deep .mat-mdc-card-title {
+      font-size: 1.25rem;
+    }
+  }
+
+  .search-field {
+    max-width: 100%;
+  }
+
+  .table-container {
+    max-height: 400px;
+  }
+
+  .rates-table {
+    th,
+    td {
+      padding: 0.75rem 0.5rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  .currency-code {
+    font-size: 0.875rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .rate-value {
+    font-size: 0.875rem;
+  }
+}
+
+input, mat-label {
+  color: white !important;
+}

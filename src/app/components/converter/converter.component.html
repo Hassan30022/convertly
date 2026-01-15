@@ -1,0 +1,100 @@
+<div class="converter-container">
+  <mat-card class="converter-card">
+    <mat-card-header>
+      <mat-card-title>Currency Converter</mat-card-title>
+      <mat-card-subtitle *ngIf="lastUpdate">
+        Last updated: {{ lastUpdate | date: 'short' }}
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="converterForm" class="converter-form">
+        <div class="amount-section">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Amount</mat-label>
+            <input
+            #amountInput
+              matInput
+              type="number"
+              formControlName="amount"
+              placeholder="Enter amount"
+              min="0"
+              step="0.01"
+              (input)="onFormValueChange()"
+            />
+            <mat-icon matPrefix>attach_money</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="currency-section">
+          <div class="currency-selector">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>From</mat-label>
+              <mat-select formControlName="fromCurrency">
+                <mat-option *ngFor="let currency of currencies" [value]="currency">
+                  {{ currency }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>currency_exchange</mat-icon>
+            </mat-form-field>
+          </div>
+
+          <button
+            mat-mini-fab
+            color="primary"
+            type="button"
+            class="swap-button"
+            (click)="swapCurrencies()"
+            [disabled]="loading"
+          >
+            <mat-icon>swap_horiz</mat-icon>
+          </button>
+
+          <div class="currency-selector">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>To</mat-label>
+              <mat-select formControlName="toCurrency">
+                <mat-option *ngFor="let currency of currencies" [value]="currency">
+                  {{ currency }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>currency_exchange</mat-icon>
+            </mat-form-field>
+          </div>
+        </div>
+      </form>
+
+      <div class="result-section" *ngIf="conversionResult && !loading">
+        <div class="result-card">
+          <div class="result-amount">
+            <span class="from-amount">
+              {{ conversionResult.amount | number: '1.2-2' }}
+              {{ conversionResult.fromCurrency }}
+            </span>
+            <mat-icon class="result-icon">trending_flat</mat-icon>
+            <span class="to-amount">
+              {{ conversionResult.convertedAmount | number: '1.2-2' }}
+              {{ conversionResult.toCurrency }}
+            </span>
+          </div>
+          <div class="exchange-rate">
+            1 {{ conversionResult.fromCurrency }} =
+            {{ conversionResult.rate | number: '1.6-6' }}
+            {{ conversionResult.toCurrency }}
+          </div>
+        </div>
+      </div>
+
+      <div class="loading-section" *ngIf="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading exchange rates...</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <app-rates-table
+    [rates]="ratesArray"
+    [baseCurrency]="converterForm.value.fromCurrency"
+    *ngIf="!loading && ratesArray.length"
+  ></app-rates-table>
+</div>
